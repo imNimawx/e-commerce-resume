@@ -1,4 +1,8 @@
+@import url('https://fonts.googleapis.com/css2?family=DynaPuff:wght@400..700&family=Google+Sans+Code:ital,wght,MONO@0,300..800,1;1,300..800,1&family=Lalezar&family=Markazi+Text:wght@400..700&family=Merriweather:ital,opsz,wght@0,18..144,300..900;1,18..144,300..900&family=Mirza:wght@400;500;600;700&family=Playpen+Sans+Arabic:wght@100..800&family=Sour+Gummy:ital,wght@0,100..900;1,100..900&family=Vazirmatn:wght@100..900&display=swap');
+
 @import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
   --color-primary: #4F46E5;
@@ -12,7 +16,14 @@
   --color-success: #059669;
   --color-warning: #F59E0B;
   --color-error: #E11D48;
-  --font-sans: "Inter", sans-serif;
+  
+  --font-sans: "Inter", "Vazirmatn", sans-serif; 
+  --font-vazir: "Vazirmatn", sans-serif;
+  --font-playpen: "Playpen Sans Arabic", cursive;
+  --font-lalezar: "Lalezar", cursive;
+  --font-mirza: "Mirza", cursive;
+  --font-markazi: "Markazi Text", serif;
+
   --radius-card: 12px;
 }
 
