@@ -1,16 +1,18 @@
+
 import React from "react";
 import { useSelector } from "react-redux";
-import { Outlet } from "react-router-dom";
+import { Navigate, Outlet } from "react-router-dom";
 
 export default function UnProtected() {
   const { token } = useSelector((state) => state.auth);
-  if (token){
-    return <Navigate to={"/about"}/>
+
+  if (token) {
+    return <Navigate to="/about" />;
   }
-  return 
-  
-  <>
-  <Outlet/>
-  </>
-  ;
+
+  return (
+    <>
+      <Outlet />
+    </>
+  );
 }

@@ -1,3 +1,4 @@
+
 import { createBrowserRouter } from "react-router-dom";
 import Layout from "../Layout";
 import Home from "../Pages/Home";
@@ -23,35 +24,26 @@ const router = createBrowserRouter([
       {
         element: <Protected />,
         children: [
-          {
-            path: "/cart",
-            element: <Cart />,
-          },
-          {
-            path: "/profile",
-            element: <Profile />,
-          },
+          { path: "cart", element: <Cart /> },
+          { path: "profile", element: <Profile /> },
         ],
       },
       {
         element: <UnProtected />,
         children: [
-          {
-            path: "/auth",
-            element: <Auth />,
-          },
+          { path: "auth", element: <Auth /> },
         ],
       },
       {
-        path: "/products/:categoryId/:categoryName",
+        path: "products/:categoryId/:categoryName",
         element: <Product />,
       },
       {
-        path: "/product-details/:id/:name",
+        path: "product-details/:id/:name",
         element: <ProductDetails />,
       },
       {
-        path: "/about",
+        path: "about",
         element: <About />,
       },
       {
@@ -61,6 +53,5 @@ const router = createBrowserRouter([
     ],
   },
 ]);
-
 
 export default router;

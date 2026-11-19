@@ -1,5 +1,5 @@
+import { configureStore } from "@reduxjs/toolkit";
 import auth from "./Slices/authSlices.js";
-const { configureStore } = require("@reduxjs/toolkit");
 
 const store = configureStore({
   reducer: {
