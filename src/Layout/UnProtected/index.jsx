@@ -1,7 +1,16 @@
-import React from 'react'
+import React from "react";
+import { useSelector } from "react-redux";
+import { Outlet } from "react-router-dom";
 
 export default function UnProtected() {
-  return (
-    <div>UnProtected</div>
-  )
+  const { token } = useSelector((state) => state.auth);
+  if (token){
+    return <Navigate to={"/about"}/>
+  }
+  return 
+  
+  <>
+  <Outlet/>
+  </>
+  ;
 }
