@@ -1,7 +1,7 @@
 import React from 'react'
 
-export default function UnProtectedLayout() {
+export default function UnProtected() {
   return (
-    <div>UnProtectedLayout</div>
+    <div>UnProtected</div>
   )
 }
