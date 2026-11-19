@@ -39,8 +39,7 @@ export default function LoginPass({ phoneNumber, changePage }) {
   };
 
   // handle Otp Code
-  const handleOtp = async (e) => {
-    e.preventDefault();
+  const handleOtp = async () => {
     setloading(true);
 
     try {
