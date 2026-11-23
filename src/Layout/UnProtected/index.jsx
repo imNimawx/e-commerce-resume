@@ -7,7 +7,7 @@ export default function UnProtected() {
   const { token } = useSelector((state) => state.auth);
 
   if (token) {
-    return <Navigate to="/about" />;
+    return <Navigate to="/cart" />;
   }
 
   return (
