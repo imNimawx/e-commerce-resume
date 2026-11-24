@@ -1,13 +1,52 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { Link, useNavigate } from "react-router-dom";
 import { logout } from "../../Store/Slices/authSlices";
 import ThemeToggle from "../DarkModeToggle";
 import { FiShoppingBag } from "react-icons/fi";
+import { AwardIcon } from "lucide-react";
 const { token } = useSelector((state = state.auth));
 const dispatch = useDispatch();
 const cartLength = useSelector((state) => state.cart?.items?.length || 0);
 const navigate = useNavigate();
+const [searchInp, setSearchInp] = useState("");
+const [searchResult, setSearchResult] = useState("");
+const searchContainerRef = useRef(null);
+
+// close searchbar with clicl
+
+useEffect(() => {
+  window.addEventListener("click", (e) => {
+    if (!e.target.closest(".searchInp")) {
+      setSearchInp("");
+      setSearchResult(null);
+    }
+  });
+}, []);
+
+// serach API
+useEffect(() => {
+  if (typeof searchInp !== "string" || searchInp.length < 3) {
+    return;
+  }
+  (async () => {
+    try {
+      const data = await fetch(
+        `${import.meta.env.VITE_BASE_URL}search?q=${searchInp}`,
+      );
+      const result = await data.json();
+      if (result.success) {
+        searchResult(result.data);
+      } else {
+        searchResult("NOT FOUND");
+      }
+    } catch (error) {
+      console.log(error);
+      notify("error", error.message);
+    }
+  })();
+}, [searchInp]);
+
 export default function Navbar() {
   return (
     <nav>
