@@ -18,6 +18,7 @@ export default function Navbar() {
 
   const searchContainerRef = useRef(null);
 
+  // Close search results when clicking outside
   useEffect(() => {
     const handleClickOutside = (e) => {
       if (
@@ -36,6 +37,7 @@ export default function Navbar() {
     };
   }, []);
 
+  // Fetch search results
   useEffect(() => {
     if (typeof searchInp !== "string" || searchInp.length < 3) {
       setSearchResult(null);
@@ -45,7 +47,7 @@ export default function Navbar() {
     const fetchSearch = async () => {
       try {
         const response = await fetch(
-          `${import.meta.env.VITE_BASE_URL}search?q=${searchInp}`
+          `${import.meta.env.VITE_BASE_URL}search?q=${encodeURIComponent(searchInp)}`,
         );
 
         const result = await response.json();
@@ -63,6 +65,7 @@ export default function Navbar() {
     fetchSearch();
   }, [searchInp]);
 
+  // Category search results
   const categoryItems = searchResult?.categories?.map((item) => (
     <div
       onClick={() => {
@@ -74,21 +77,25 @@ export default function Navbar() {
       className="flex items-center gap-3 p-3 hover:bg-background rounded-lg cursor-pointer transition-colors border-b border-border/50 last:border-0"
     >
       <div className="w-10 h-10 rounded-md bg-background overflow-hidden shrink-0 flex items-center justify-center border border-border">
-        <img
-          src={import.meta.env.VITE_BASE_FILE + item.image}
-          alt={item.title}
-          className="w-full h-full object-cover"
-        />
+        {item.image && (
+          <img
+            src={import.meta.env.VITE_BASE_FILE + item.image}
+            alt={item.title}
+            className="w-full h-full object-cover"
+          />
+        )}
       </div>
+
       <span className="text-sm font-medium text-text">{item.title}</span>
     </div>
   ));
 
+  // Product search results
   const productItems = searchResult?.products?.map((item) => (
     <div
       onClick={() => {
         navigate(
-          `/product-details/${item._id}/${item.title.replaceAll(" ", "-")}`
+          `/product-details/${item._id}/${item.title.replaceAll(" ", "-")}`,
         );
         setSearchInp("");
         setSearchResult(null);
@@ -97,12 +104,15 @@ export default function Navbar() {
       className="flex items-center gap-3 p-3 hover:bg-background rounded-lg cursor-pointer transition-colors border-b border-border/50 last:border-0"
     >
       <div className="w-10 h-10 rounded-md bg-background overflow-hidden shrink-0 flex items-center justify-center border border-border">
-        <img
-          src={import.meta.env.VITE_BASE_FILE + item.image[0]}
-          alt={item.title}
-          className="w-full h-full object-cover"
-        />
+        {item.image?.[0] && (
+          <img
+            src={import.meta.env.VITE_BASE_FILE + item.image[0]}
+            alt={item.title}
+            className="w-full h-full object-cover"
+          />
+        )}
       </div>
+
       <span className="text-sm font-medium text-text">{item.title}</span>
     </div>
   ));
@@ -110,7 +120,7 @@ export default function Navbar() {
   return (
     <nav className="sticky top-0 z-50 bg-surface/90 backdrop-blur-md border-b border-border shadow-sm transition-colors duration-300">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4 sm:gap-6">
-        
+        {/* Logo */}
         <Link to="/" className="flex flex-col items-start shrink-0">
           <h1 className="text-xl sm:text-2xl font-bold text-primary leading-tight">
             جویی شاپ
@@ -120,11 +130,13 @@ export default function Navbar() {
           </h2>
         </Link>
 
+        {/* Search */}
         <div className="flex-1 max-w-lg relative" ref={searchContainerRef}>
           <div className="relative flex items-center w-full">
             <div className="absolute start-3 text-text-muted pointer-events-none">
               <FileSearch size={20} />
             </div>
+
             <input
               type="text"
               value={searchInp}
@@ -158,30 +170,44 @@ export default function Navbar() {
           )}
         </div>
 
+        {/* Navigation Links */}
         <ul className="hidden md:flex items-center gap-6 shrink-0">
           <li>
-            <Link to="/" className="text-sm font-medium text-text-muted hover:text-primary transition-colors">
+            <Link
+              to="/"
+              className="text-sm font-medium text-text-muted hover:text-primary transition-colors"
+            >
               خونه
             </Link>
           </li>
+
           <li>
-            <Link to="/products/all/all-category" className="text-sm font-medium text-text-muted hover:text-primary transition-colors">
+            <Link
+              to="/products/all/all-category"
+              className="text-sm font-medium text-text-muted hover:text-primary transition-colors"
+            >
               محصولات
             </Link>
           </li>
+
           <li>
-            <Link to="/about" className="text-sm font-medium text-text-muted hover:text-primary transition-colors">
+            <Link
+              to="/about"
+              className="text-sm font-medium text-text-muted hover:text-primary transition-colors"
+            >
               درباره ما
             </Link>
           </li>
         </ul>
 
+        {/* User Actions */}
         <div className="flex items-center gap-3 sm:gap-4 shrink-0">
-          <div 
+          <div
             onClick={() => navigate("/cart")}
             className="relative cursor-pointer text-text hover:text-primary transition-colors p-1"
           >
             <FiShoppingBag size={22} />
+
             {cartLength > 0 && (
               <span className="absolute -top-1 -end-1 bg-primary text-white text-[10px] font-bold w-[18px] h-[18px] flex items-center justify-center rounded-full shadow-sm">
                 {cartLength}
@@ -210,7 +236,6 @@ export default function Navbar() {
             <ThemeToggle />
           </div>
         </div>
-
       </div>
     </nav>
   );
