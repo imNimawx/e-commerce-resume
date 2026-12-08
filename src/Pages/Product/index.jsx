@@ -6,8 +6,8 @@ import ProductCard from "./ProductCard";
 export default function Product() {
   const { categoryId } = useParams();
 
-  // States
-  const [products, setProducts] = useState([]);
+  // State for products
+  const [products, setProducts] = useState(null);
   const [page, setPage] = useState(1);
   const [sort, setSort] = useState("-createdAt");
   const [price, setPrice] = useState([0, 10000]);
@@ -17,45 +17,33 @@ export default function Product() {
 
   // Get products
   useEffect(() => {
-    const getProducts = async () => {
+    (async () => {
       try {
         setLoading(true);
-        setProducts([]);
-
-        const params = new URLSearchParams({
-          page: page,
-          limit: limit,
-          sort: sort,
-          "minPrice[gte]": price[0],
-          "maxPrice[lte]": price[1],
-          populate: "variantIds",
-        });
-
-        if (categoryId !== "all") {
-          params.set("categoryId", categoryId);
-        }
+        setProducts(null);
 
         const productFetch = await fetch(
-          `${import.meta.env.VITE_BASE_URL}products?${params.toString()}`
+          `${import.meta.env.VITE_BASE_URL}products?${categoryId == "all" ? "" : `categoryId=${categoryId}&`}page=${page}&limit=${limit}&sort=${sort}&minPrice[gte]=${price[0]}&maxPrice[lte]=${price[1]}`
         );
-
-        if (!productFetch.ok) {
-          throw new Error("Failed to fetch products");
-        }
 
         const res = await productFetch.json();
 
-        setProducts(res.data || []);
-        setCount(res.count ?? res.total ?? res.results ?? 0);
+        // Show backend response for debugging
+        console.log("API RESPONSE:", res);
+
+        if (!productFetch.ok) {
+          throw new Error(res.message || "Failed to fetch products");
+        }
+
+        setProducts(res.data);
+        setCount(res.count);
       } catch (error) {
-        console.log(error);
+        console.log("Product Error:", error);
         setProducts([]);
       } finally {
         setLoading(false);
       }
-    };
-
-    getProducts();
+    })();
   }, [sort, price, limit, page, categoryId]);
 
   // Sort handler
@@ -66,14 +54,14 @@ export default function Product() {
 
   // Min price handler
   const handleMinPriceChange = (e) => {
-    const newMin = Number(e.target.value);
+    const newMin = e.target.value;
     setPrice([newMin, price[1]]);
     setPage(1);
   };
 
   // Max price handler
   const handleMaxPriceChange = (e) => {
-    const newMax = Number(e.target.value);
+    const newMax = e.target.value;
     setPrice([price[0], newMax]);
     setPage(1);
   };
@@ -84,112 +72,115 @@ export default function Product() {
     setPage(1);
   };
 
-  // Pagination handlers
-  const handleNextPage = () => {
-    if (page < Math.ceil(count / limit)) {
-      setPage((prev) => prev + 1);
-    }
-  };
-
-  const handlePrevPage = () => {
-    if (page > 1) {
-      setPage((prev) => prev - 1);
-    }
-  };
-
   // Product items
-  const items = products.map((pr) => (
+  const item = products?.map((pr) => (
     <ProductCard
       key={pr._id}
       id={pr._id}
       title={pr.title}
-      image={
-        import.meta.env.VITE_BASE_FILE + pr.images?.[0]
-      }
-      price={pr.defaultProductVariantId?.price}
-      priceAfterDiscount={
-        pr.defaultProductVariantId?.priceAfterDiscount
-      }
-      discountPercent={
-        pr.defaultProductVariantId?.discountPercent
-      }
+      image={import.meta.env.VITE_BASE_FILE + pr.images[0]}
+      price={pr.defaultProductVariantId.price}
+      priceAfterDiscount={pr.defaultProductVariantId.priceAfterDiscount}
+      discountPercent={pr.defaultProductVariantId.discountPercent}
       categoryTitle={pr.categoryId?.title}
       brandTitle={pr.brandId?.title}
       avgRating={pr.avgRating}
     />
   ));
 
+  // Pagination
+  const totalPages = Math.ceil(count / limit);
+
   return (
-    <div>
-      <h2>محصولات</h2>
+    <div dir="rtl" className="w-full mx-auto px-4 py-9 min-h-screen">
+      <h2 className="text-2xl font-bold mb-6">محصولات</h2>
 
-      {/* Sort */}
-      <div>
-        <label>مرتب‌سازی: </label>
+      {/* Filters */}
+      <div className="flex flex-wrap items-end gap-4 p-4 mb-8 rounded-xl border border-gray-200">
 
-        <select value={sort} onChange={handleSortChange}>
-          <option value="-createdAt">جدیدترین</option>
-          <option value="createdAt">قدیمی‌ترین</option>
-          <option value="title">نام محصول: صعودی</option>
-          <option value="-title">نام محصول: نزولی</option>
-        </select>
-      </div>
+        {/* Sort */}
+        <div className="flex items-center gap-2">
+          <label>مرتب‌سازی:</label>
+          <select
+            value={sort}
+            onChange={handleSortChange}
+            className="border rounded-lg px-3 py-2"
+          >
+            <option value="-createdAt">جدیدترین</option>
+            <option value="title">الفبا (ا-ی)</option>
+            <option value="-title">الفبا (ی-ا)</option>
+          </select>
+        </div>
 
-      {/* Price Filter */}
-      <div>
-        <label>حداقل قیمت: </label>
+        {/* Limit */}
+        <div className="flex items-center gap-2">
+          <label>تعداد در صفحه:</label>
+          <select
+            value={limit}
+            onChange={handleLimitChange}
+            className="border rounded-lg px-3 py-2"
+          >
+            <option value={5}>۵</option>
+            <option value={10}>۱۰</option>
+            <option value={20}>۲۰</option>
+          </select>
+        </div>
 
-        <input
-          type="number"
-          value={price[0]}
-          onChange={handleMinPriceChange}
-        />
+        {/* Price Filter */}
+        <div className="flex items-center gap-2">
+          <label>
+            کمترین قیمت:
+            <input
+              type="number"
+              value={price[0]}
+              onChange={handleMinPriceChange}
+              className="w-28 mr-2 border rounded-lg px-2 py-2"
+            />
+          </label>
 
-        <label>حداکثر قیمت: </label>
-
-        <input
-          type="number"
-          value={price[1]}
-          onChange={handleMaxPriceChange}
-        />
-      </div>
-
-      {/* Products Limit */}
-      <div>
-        <label>تعداد محصولات در صفحه: </label>
-
-        <select value={limit} onChange={handleLimitChange}>
-          <option value={10}>10</option>
-          <option value={20}>20</option>
-          <option value={30}>30</option>
-          <option value={50}>50</option>
-        </select>
+          <label>
+            بیشترین قیمت:
+            <input
+              type="number"
+              value={price[1]}
+              onChange={handleMaxPriceChange}
+              className="w-28 mr-2 border rounded-lg px-2 py-2"
+            />
+          </label>
+        </div>
       </div>
 
       {/* Products */}
-      {loading ? (
-        <p>در حال دریافت محصولات...</p>
-      ) : products.length > 0 ? (
-        <div>
-          {items}
-        </div>
-      ) : (
-        <p>محصولی پیدا نشد.</p>
-      )}
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+        {loading && <p>در حال دریافت محصولات...</p>}
+
+        {!loading && item}
+
+        {!loading && products?.length === 0 && (
+          <p className="col-span-full text-center py-10">
+            محصولی یافت نشد
+          </p>
+        )}
+      </div>
 
       {/* Pagination */}
-      <div>
-        <button onClick={handlePrevPage} disabled={page === 1}>
+      <div className="flex justify-center items-center gap-4 mt-8">
+        <button
+          onClick={() => setPage(page - 1)}
+          disabled={page === 1 || loading}
+          className="border rounded-lg px-4 py-2 disabled:opacity-40"
+        >
           صفحه قبل
         </button>
 
         <span>
-          صفحه {page} از {Math.max(1, Math.ceil(count / limit))}
+          صفحه {page} از {totalPages}
         </span>
 
         <button
-          onClick={handleNextPage}
-          disabled={page >= Math.ceil(count / limit)}
+          onClick={() => setPage(page + 1)}
+          disabled={page >= totalPages || loading}
+          className="border rounded-lg px-4 py-2 disabled:opacity-40"
         >
           صفحه بعد
         </button>
