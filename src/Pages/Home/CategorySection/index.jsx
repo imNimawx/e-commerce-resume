@@ -31,7 +31,7 @@ export default function CategorySection() {
 
   return (
     <section dir="rtl" className="max-w-7xl mx-auto px-4 py-12 font-sans overflow-hidden">
-      <div className="flex items-center justify-between mb-8 border-s-4 border-primary ps-4">
+      <div className="flex items-center justify-between mb-8   ps-4">
         <div>
           <h2 className="text-2xl sm:text-3xl font-bold text-text">
             دسته‌بندی محصولات
@@ -40,7 +40,7 @@ export default function CategorySection() {
         </div>
       </div>
 
-      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6 sm:gap-8">
+      <div className="grid grid-cols-5 gap-2 sm:gap-4 md:gap-6 lg:gap-8">
         {items}
       </div>
     </section>
