@@ -13,10 +13,11 @@ const authSlices = createSlice({
       state.user = action.payload.user;
     },
     logout: (state) => {
-      ((state.token = null), (state.user = null));
+      state.token = null;
+      state.user = null;
     },
     update: (state, action) => {
-      state.user = state.action.payload;
+      state.user = action.payload;
     },
   },
 });

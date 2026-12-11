@@ -19,7 +19,7 @@ export default function DiscountProducts() {
 
         const data = await response.json();
 
-        setProduct(data.data);
+        setProduct(Array.isArray(data.data) ? data.data : []);
       } catch (error) {
         console.log(error);
       }

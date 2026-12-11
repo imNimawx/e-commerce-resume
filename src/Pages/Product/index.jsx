@@ -73,7 +73,7 @@ export default function Product() {
   };
 
   const handleLimitChange = (e) => {
-    setLimit(Number(e.target.value));
+    setLimit(e.target.value);
     setPage(1);
   };
 

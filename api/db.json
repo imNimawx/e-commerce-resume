@@ -1,0 +1,288 @@
+{
+  "posts": [
+    {
+      "id": 1,
+      "title": "JavaScript Closures",
+      "content": "Closures explained simply.",
+      "image": "1.jpg",
+      "createdAt": "2025-01-01"
+    },
+    {
+      "id": 2,
+      "title": "Node.js Event Loop",
+      "content": "How async works in Node.",
+      "image": "2.jpg",
+      "createdAt": "2025-01-02"
+    },
+    {
+      "id": 3,
+      "title": "REST vs GraphQL",
+      "content": "API design comparison.",
+      "image": "3.jpg",
+      "createdAt": "2025-01-03"
+    },
+    {
+      "id": 4,
+      "title": "MongoDB Indexes",
+      "content": "Speed up queries.",
+      "image": "3.jpg",
+      "createdAt": "2025-01-04"
+    },
+    {
+      "id": 5,
+      "title": "JWT Authentication",
+      "content": "Secure APIs.",
+      "image": "4.jpg",
+      "createdAt": "2025-01-05"
+    },
+    {
+      "id": 6,
+      "title": "React useEffect",
+      "content": "Side effects in React.",
+      "image": "1.jpg",
+      "createdAt": "2025-01-06"
+    },
+    {
+      "id": 7,
+      "title": "State Management",
+      "content": "Redux vs Context.",
+      "image": "2.jpg",
+      "createdAt": "2025-01-07"
+    },
+    {
+      "id": 8,
+      "title": "Async Await",
+      "content": "Cleaner async code.",
+      "image": "3.jpg",
+      "createdAt": "2025-01-08"
+    },
+    {
+      "id": 9,
+      "title": "WebSockets",
+      "content": "Real-time apps.",
+      "image": "4.jpg",
+      "createdAt": "2025-01-09"
+    },
+    {
+      "id": 10,
+      "title": "Scalable APIs",
+      "content": "Design for growth.",
+      "image": "1.jpg",
+      "createdAt": "2025-01-10"
+    },
+    {
+      "id": 11,
+      "title": "Docker Basics",
+      "content": "Containers 101.",
+      "image": "2.jpg",
+      "createdAt": "2025-01-11"
+    },
+    {
+      "id": 12,
+      "title": "CI/CD",
+      "content": "Automate deployment.",
+      "image": "3.jpg",
+      "createdAt": "2025-01-12"
+    },
+    {
+      "id": 13,
+      "title": "Microservices",
+      "content": "Service-based architecture.",
+      "image": "4.jpg",
+      "createdAt": "2025-01-13"
+    },
+    {
+      "id": 14,
+      "title": "Rate Limiting",
+      "content": "Protect APIs.",
+      "image": "1.jpg",
+      "createdAt": "2025-01-14"
+    },
+    {
+      "id": 15,
+      "title": "Logging",
+      "content": "Debug production.",
+      "image": "3.jpg",
+      "createdAt": "2025-01-15"
+    },
+    {
+      "id": 16,
+      "title": "Caching",
+      "content": "Improve performance.",
+      "image": "4.jpg",
+      "createdAt": "2025-01-16"
+    },
+    {
+      "id": 17,
+      "title": "Message Queues",
+      "content": "Async communication.",
+      "image": "2.jpg",
+      "createdAt": "2025-01-17"
+    },
+    {
+      "id": 18,
+      "title": "Error Handling",
+      "content": "Fail gracefully.",
+      "image": "3.jpg",
+      "createdAt": "2025-01-18"
+    },
+    {
+      "id": 19,
+      "title": "API Versioning",
+      "content": "Avoid breaking clients.",
+      "image": "1.jpg",
+      "createdAt": "2025-01-19"
+    },
+    {
+      "id": 20,
+      "title": "Clean Code",
+      "content": "Readable software.",
+      "image": "2.jpg",
+      "createdAt": "2025-01-20"
+    }
+  ],
+
+  "comments": [
+    { "id": 1, "postId": 1, "author": "Sara", "text": "Great post!" },
+    { "id": 2, "postId": 1, "author": "Reza", "text": "Very helpful." },
+    {
+      "id": 3,
+      "postId": 2,
+      "author": "Nima",
+      "text": "Finally understood event loop."
+    },
+    { "id": 4, "postId": 2, "author": "Ali", "text": "Nice explanation." },
+    { "id": 5, "postId": 3, "author": "Maryam", "text": "GraphQL is awesome." },
+    {
+      "id": 6,
+      "postId": 3,
+      "author": "Hossein",
+      "text": "REST still wins for me."
+    },
+    {
+      "id": 7,
+      "postId": 4,
+      "author": "Amin",
+      "text": "Indexes saved my life."
+    },
+    { "id": 8, "postId": 4, "author": "Sara", "text": "Clear and short." },
+
+    { "id": 9, "postId": 5, "author": "Reza", "text": "JWT explained well." },
+    { "id": 10, "postId": 5, "author": "Narges", "text": "Security matters!" },
+
+    { "id": 11, "postId": 6, "author": "Ali", "text": "useEffect is tricky." },
+    { "id": 12, "postId": 6, "author": "Saman", "text": "Nice examples." },
+
+    { "id": 13, "postId": 7, "author": "Mahdi", "text": "Redux still king." },
+    {
+      "id": 14,
+      "postId": 7,
+      "author": "Sara",
+      "text": "Context is enough for me."
+    },
+
+    { "id": 15, "postId": 8, "author": "Hadi", "text": "Async made easy." },
+    { "id": 16, "postId": 8, "author": "Ali", "text": "Good write-up." },
+
+    {
+      "id": 17,
+      "postId": 9,
+      "author": "Nima",
+      "text": "WebSockets are powerful."
+    },
+    {
+      "id": 18,
+      "postId": 9,
+      "author": "Reza",
+      "text": "Perfect for chat apps."
+    },
+
+    {
+      "id": 19,
+      "postId": 10,
+      "author": "Sara",
+      "text": "Scalability basics covered."
+    },
+    { "id": 20, "postId": 10, "author": "Hossein", "text": "Useful tips." },
+
+    { "id": 21, "postId": 11, "author": "Ali", "text": "Docker demystified." },
+    {
+      "id": 22,
+      "postId": 11,
+      "author": "Reza",
+      "text": "Containers are future."
+    },
+
+    {
+      "id": 23,
+      "postId": 12,
+      "author": "Maryam",
+      "text": "CI/CD is essential."
+    },
+    { "id": 24, "postId": 12, "author": "Amin", "text": "Great overview." },
+
+    {
+      "id": 25,
+      "postId": 13,
+      "author": "Nima",
+      "text": "Microservices are hard."
+    },
+    { "id": 26, "postId": 13, "author": "Ali", "text": "Worth the effort." },
+
+    {
+      "id": 27,
+      "postId": 14,
+      "author": "Sara",
+      "text": "Rate limiting saved us."
+    },
+    { "id": 28, "postId": 14, "author": "Hossein", "text": "Important topic." },
+
+    { "id": 29, "postId": 15, "author": "Reza", "text": "Logs are gold." },
+    { "id": 30, "postId": 15, "author": "Narges", "text": "Good practices." },
+
+    { "id": 31, "postId": 16, "author": "Ali", "text": "Caching FTW." },
+    { "id": 32, "postId": 16, "author": "Mahdi", "text": "Redis next?" },
+
+    {
+      "id": 33,
+      "postId": 17,
+      "author": "Sara",
+      "text": "Queues explained well."
+    },
+    { "id": 34, "postId": 17, "author": "Hadi", "text": "RabbitMQ fan here." },
+
+    {
+      "id": 35,
+      "postId": 18,
+      "author": "Reza",
+      "text": "Error handling matters."
+    },
+    { "id": 36, "postId": 18, "author": "Ali", "text": "Good patterns." },
+
+    {
+      "id": 37,
+      "postId": 19,
+      "author": "Nima",
+      "text": "Versioning is critical."
+    },
+    { "id": 38, "postId": 19, "author": "Sara", "text": "Nice strategies." },
+
+    {
+      "id": 39,
+      "postId": 20,
+      "author": "Hossein",
+      "text": "Clean code forever."
+    },
+    {
+      "id": 40,
+      "postId": 20,
+      "author": "Maryam",
+      "text": "Readable code wins."
+    },
+    { "id": 41, "postId": 20, "author": "Ali", "text": "Solid principles." },
+    { "id": 42, "postId": 1, "author": "Hadi", "text": "Best closures post." },
+    { "id": 43, "postId": 2, "author": "Amin", "text": "Saved this." },
+    { "id": 44, "postId": 3, "author": "Sara", "text": "Clear comparison." },
+    { "id": 45, "postId": 4, "author": "Ali", "text": "Nice and simple." }
+  ]
+}

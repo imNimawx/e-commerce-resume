@@ -13,7 +13,7 @@ export default function CategorySection() {
 
         const data = await response.json();
 
-        setCategories(data.data);
+        setCategories(Array.isArray(data.data) ? data.data : []);
       } catch (error) {
         console.log(error);
       }

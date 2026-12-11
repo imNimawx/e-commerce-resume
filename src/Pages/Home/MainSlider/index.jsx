@@ -24,7 +24,7 @@ export default function MainSlider() {
 
         const result = await mainSlider.json();
 
-        setSlider(result.data);
+        setSlider(Array.isArray(result.data) ? result.data : []);
       } catch (error) {
         console.log(error);
       }
@@ -127,7 +127,7 @@ export default function MainSlider() {
                 </button>
                 
                 <button
-                  onClick={() => { console.log("Explore clicked"); }}
+                  onClick={() => navigate("/about")}
                   className="w-full sm:w-auto bg-surface hover:bg-background text-text border border-border px-8 py-3.5 rounded-lg font-medium transition-all duration-300 shadow-sm hover:-translate-y-0.5 cursor-pointer"
                 >
                   مشاهده مجله

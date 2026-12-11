@@ -60,16 +60,16 @@ export default function ProductCard({
             {discountPercent > 0 ? (
               <>
                 <span className="text-[10px] sm:text-xs text-text-muted line-through decoration-text-muted/50 mb-0.5">
-                  {Number(price).toLocaleString("fa-IR")}
+                  {new Intl.NumberFormat("fa-IR").format(price)}
                 </span>
                 <span className="text-sm sm:text-base font-extrabold text-text">
-                  {Number(priceAfterDiscount).toLocaleString("fa-IR")}
+                  {new Intl.NumberFormat("fa-IR").format(priceAfterDiscount)}
                   <span className="text-[10px] sm:text-xs font-medium text-text-muted ms-1">تومان</span>
                 </span>
               </>
             ) : (
               <span className="text-sm sm:text-base font-extrabold text-text">
-                {Number(price).toLocaleString("fa-IR")}
+                {new Intl.NumberFormat("fa-IR").format(price)}
                 <span className="text-[10px] sm:text-xs font-medium text-text-muted ms-1">تومان</span>
               </span>
             )}

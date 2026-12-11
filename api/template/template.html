@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Chat App</title>
+    <style>
+        /* CSS styles are included here for simplicity */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .chat-container {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            max-width: 600px; /* Limit width for better readability */
+            height: 90vh; /* Set a fixed height for the chat window */
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+            background-color: #ffffff;
+        }
+
+        /* Header Styling */
+        .chat-header {
+            padding: 15px;
+            background-color: #4CAF50; /* Green theme */
+            color: white;
+            font-size: 1.2em;
+            text-align: center;
+            font-weight: bold;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Message Body Styling */
+        .message-body {
+            flex-grow: 1; /* Takes up all available vertical space */
+            padding: 20px;
+            overflow-y: auto; /* Enables scrolling for messages */
+            background-color: #e9ebee;
+        }
+
+        /* Simple message styling (for demonstration) */
+        .message {
+            margin-bottom: 10px;
+            padding: 8px 12px;
+            border-radius: 15px;
+            max-width: 80%;
+            word-wrap: break-word;
+        }
+
+        .user-message {
+            background-color: #dcf8c6; /* Light green for sent messages */
+            align-self: flex-end;
+            margin-left: auto;
+        }
+
+        .other-message {
+            background-color: #ffffff; /* White for received messages */
+            align-self: flex-start;
+            border: 1px solid #eee;
+        }
+
+        /* Footer Styling */
+        .chat-footer {
+            display: flex;
+            padding: 10px;
+            background-color: #f0f0f0;
+            border-top: 1px solid #ddd;
+        }
+
+        .chat-footer input[type="text"] {
+            flex-grow: 1;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 20px;
+            margin-right: 10px;
+            font-size: 1em;
+        }
+
+        .chat-footer button {
+            padding: 10px 15px;
+            background-color: #007bff; /* Blue send button */
+            color: white;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: background-color 0.2s;
+        }
+
+        .chat-footer button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="chat-container">
+        <!-- Header -->
+        <header class="chat-header">
+            Chat with Assistant
+        </header>
+
+        <!-- Message Body -->
+        <main class="message-body">
+            <!-- Example Messages -->
+            <div class="message other-message">Hello! How can I help you today?</div>
+            <div class="message user-message">I need a basic HTML/CSS layout.</div>
+            <div class="message other-message">Here is the requested structure!</div>
+        </main>
+
+        <!-- Footer (Input Area) -->
+        <footer class="chat-footer">
+            <input type="text" id="message-input" placeholder="Type your message...">
+            <button id="send-btn">Send</button>
+        </footer>
+    </div>
+
+
+
+</body>
+</html>

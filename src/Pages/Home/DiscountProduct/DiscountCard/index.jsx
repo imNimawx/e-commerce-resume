@@ -42,14 +42,14 @@ export default function DiscountCard({
         <div className="mt-4 flex flex-col gap-1.5 border-t border-border/50 pt-3 w-full">
           {price && (
             <span className="text-xs text-text-muted line-through decoration-text-muted/50 decoration-1">
-              {Number(price).toLocaleString("fa-IR")} تومان
+              {new Intl.NumberFormat("fa-IR").format(price)} تومان
             </span>
           )}
 
           <div className="flex items-end justify-between w-full">
             <div className="flex flex-col">
               <span className="text-lg font-extrabold text-primary">
-                {Number(priceAfterDiscount).toLocaleString("fa-IR")}
+                {new Intl.NumberFormat("fa-IR").format(priceAfterDiscount)}
                 <span className="text-xs font-medium text-text-muted ms-1">تومان</span>
               </span>
             </div>
