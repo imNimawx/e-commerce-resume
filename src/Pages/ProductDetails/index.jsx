@@ -81,14 +81,14 @@ export default function ProductDetails() {
 
             <div className="flex items-center gap-3 flex-wrap">
               <span className="text-primary font-extrabold text-lg">
-                {Number(item?.priceAfterDiscount).toLocaleString("fa-IR")}
+                {item?.priceAfterDiscount?.toLocaleString("fa-IR")}
                 <span className="text-xs text-text-muted font-normal ms-1">تومان</span>
               </span>
 
               {item?.discountPercent > 0 && (
                 <div className="flex items-center gap-2">
                   <del className="text-sm text-text-muted decoration-text-muted/50">
-                    {Number(item?.price).toLocaleString("fa-IR")}
+                    {item?.price?.toLocaleString("fa-IR")}
                   </del>
                   <span className="bg-error/10 text-error text-xs font-bold px-2 py-0.5 rounded-md">
                     {item?.discountPercent}٪ تخفیف

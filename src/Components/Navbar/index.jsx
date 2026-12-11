@@ -224,12 +224,21 @@ export default function Navbar() {
               <User size={18} />
             </Link>
           ) : (
-            <button
-              onClick={() => dispatch(logout())}
-              className="text-sm font-medium text-error hover:text-red-500 transition-colors bg-error/10 hover:bg-error/20 px-3 py-1.5 rounded-lg"
-            >
-              خروج
-            </button>
+            <>
+              <Link
+                to="/profile"
+                className="text-sm font-medium text-text-muted hover:text-primary transition-colors"
+              >
+                پروفایل
+              </Link>
+
+              <button
+                onClick={() => dispatch(logout())}
+                className="text-sm font-medium text-error hover:text-red-500 transition-colors bg-error/10 hover:bg-error/20 px-3 py-1.5 rounded-lg"
+              >
+                خروج
+              </button>
+            </>
           )}
 
           <div className="hidden sm:block">

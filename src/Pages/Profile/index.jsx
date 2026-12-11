@@ -1,4 +1,3 @@
-
 import React, { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { update } from "../../Store/Slices/authSlices";
@@ -14,7 +13,6 @@ export default function Profile() {
 
   const dispatch = useDispatch();
 
-  // Update user information
   const handleUpdate = async (e) => {
     e.preventDefault();
     setLoading(true);
@@ -46,7 +44,6 @@ export default function Profile() {
     }
   };
 
-  // Change password
   const handlePassword = async (e) => {
     e.preventDefault();
     setLoading(true);
@@ -80,59 +77,96 @@ export default function Profile() {
   };
 
   return (
-    <div dir="rtl">
-      <h2>پروفایل کاربری</h2>
-
-      {/* Update user information */}
-      <form onSubmit={handleUpdate}>
-        <h3>اطلاعات شخصی</h3>
-
+    <div dir="rtl" className="w-full max-w-5xl mx-auto px-4 py-8 sm:py-12 min-h-screen font-sans overflow-hidden">
+      
+      <div className="flex items-center justify-between mb-8 border-s-4 border-primary ps-4">
         <div>
-          <label>نام و نام خانوادگی</label>
-          <input
-            type="text"
-            value={fullName}
-            onChange={(e) => setFullName(e.target.value)}
-            placeholder="نام و نام خانوادگی"
-            required
-          />
+          <h2 className="text-2xl sm:text-3xl font-bold text-text">پروفایل کاربری</h2>
+          <p className="text-sm text-text-muted mt-1">مدیریت اطلاعات شخصی و امنیت حساب</p>
         </div>
+      </div>
 
-        <button type="submit" disabled={loading}>
-          {loading ? "در حال بروزرسانی..." : "ذخیره تغییرات"}
-        </button>
-      </form>
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+        
+        <form 
+          onSubmit={handleUpdate} 
+          className="bg-surface border border-border rounded-2xl p-6 sm:p-8 shadow-sm flex flex-col gap-5"
+        >
+          <h3 className="text-lg sm:text-xl font-bold text-text mb-2 border-b border-border pb-3">
+            اطلاعات شخصی
+          </h3>
 
-      {/* Change password */}
-      <form onSubmit={handlePassword}>
-        <h3>تغییر رمز عبور</h3>
+          <div className="flex flex-col gap-1.5">
+            <label className="text-sm font-medium text-text">نام و نام خانوادگی</label>
+            <input
+              type="text"
+              value={fullName}
+              onChange={(e) => setFullName(e.target.value)}
+              placeholder="نام و نام خانوادگی خود را وارد کنید"
+              required
+              className="w-full bg-background border border-border rounded-xl px-4 py-3 text-sm text-text placeholder:text-text-muted focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all"
+            />
+          </div>
 
-        <div>
-          <label>رمز عبور فعلی</label>
-          <input
-            type="password"
-            value={oldPassword}
-            onChange={(e) => setOldPassword(e.target.value)}
-            placeholder="رمز عبور فعلی"
-            required
-          />
-        </div>
+          <div className="mt-auto pt-4">
+            <button 
+              type="submit" 
+              disabled={loading}
+              className="w-full bg-primary hover:bg-primary-hover text-white py-3.5 rounded-xl font-medium transition-all duration-300 disabled:opacity-70 disabled:cursor-not-allowed shadow-md shadow-primary/20 hover:-translate-y-0.5"
+            >
+              {loading ? "در حال بروزرسانی..." : "ذخیره تغییرات"}
+            </button>
+          </div>
+        </form>
 
-        <div>
-          <label>رمز عبور جدید</label>
-          <input
-            type="password"
-            value={newPassword}
-            onChange={(e) => setNewPassword(e.target.value)}
-            placeholder="رمز عبور جدید"
-            required
-          />
-        </div>
+        <form 
+          onSubmit={handlePassword} 
+          className="bg-surface border border-border rounded-2xl p-6 sm:p-8 shadow-sm flex flex-col gap-5"
+        >
+          <h3 className="text-lg sm:text-xl font-bold text-text mb-2 border-b border-border pb-3">
+            تغییر رمز عبور
+          </h3>
 
-        <button type="submit" disabled={loading}>
-          {loading ? "در حال تغییر رمز..." : "تغییر رمز عبور"}
-        </button>
-      </form>
+          <div className="flex flex-col gap-1.5">
+            <label className="text-sm font-medium text-text">رمز عبور فعلی</label>
+            <input
+              type="password"
+              value={oldPassword}
+              onChange={(e) => setOldPassword(e.target.value)}
+              placeholder="رمز عبور فعلی خود را وارد کنید"
+              required
+              className="w-full bg-background border border-border rounded-xl px-4 py-3 text-sm text-text placeholder:text-text-muted focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all"
+              dir="ltr"
+              style={{ textAlign: 'left' }}
+            />
+          </div>
+
+          <div className="flex flex-col gap-1.5">
+            <label className="text-sm font-medium text-text">رمز عبور جدید</label>
+            <input
+              type="password"
+              value={newPassword}
+              onChange={(e) => setNewPassword(e.target.value)}
+              placeholder="رمز عبور جدید خود را وارد کنید"
+              required
+              className="w-full bg-background border border-border rounded-xl px-4 py-3 text-sm text-text placeholder:text-text-muted focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all"
+              dir="ltr"
+              style={{ textAlign: 'left' }}
+            />
+          </div>
+
+          <div className="mt-auto pt-4">
+            <button 
+              type="submit" 
+              disabled={loading}
+              className="w-full bg-primary hover:bg-primary-hover text-white py-3.5 rounded-xl font-medium transition-all duration-300 disabled:opacity-70 disabled:cursor-not-allowed shadow-md shadow-primary/20 hover:-translate-y-0.5"
+            >
+              {loading ? "در حال تغییر رمز..." : "تغییر رمز عبور"}
+            </button>
+          </div>
+        </form>
+
+      </div>
     </div>
   );
 }
